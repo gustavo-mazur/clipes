@@ -34,7 +34,7 @@ async function verificar(auto: boolean): Promise<{ update: Update | null; curren
   if (behavior === 'mock-available') {
     const scenario = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('updater-test') : null;
     if (scenario === 'offline') {
-      throw new Error('error sending request for url (https://github.com/GUSTAVOHOOO/clipes/releases/latest/download/latest.json): client error (Connect)');
+      throw new Error('error sending request for url (https://github.com/gustavo-mazur/clipes/releases/latest/download/latest.json): client error (Connect)');
     }
     if (scenario === 'release-not-found') {
       throw new Error('Could not fetch a valid release JSON from the remote');
@@ -52,7 +52,7 @@ async function verificar(auto: boolean): Promise<{ update: Update | null; curren
         currentVersion,
         downloadAndInstall: async () => {
           if (scenario === 'install-invalid-signature') throw new Error('The signature verification failed');
-          if (scenario === 'install-network-error') throw new Error('error sending request for url (https://github.com/GUSTAVOHOOO/clipes/releases/download/v0.2.0/clipes.exe)');
+          if (scenario === 'install-network-error') throw new Error('error sending request for url (https://github.com/gustavo-mazur/clipes/releases/download/v0.2.0/clipes.exe)');
         },
       } as Update,
     };

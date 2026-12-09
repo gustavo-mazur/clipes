@@ -15,9 +15,9 @@
     {
       "identifier": "opener:allow-open-url",
       "allow": [
-        { "url": "https://github.com/GUSTAVOHOOO/clipes" },
-        { "url": "https://github.com/GUSTAVOHOOO/clipes/issues/new*" },
-        { "url": "https://github.com/GUSTAVOHOOO/clipes/blob/master/SECURITY.md" }
+        { "url": "https://github.com/gustavo-mazur/clipes" },
+        { "url": "https://github.com/gustavo-mazur/clipes/issues/new*" },
+        { "url": "https://github.com/gustavo-mazur/clipes/blob/master/SECURITY.md" }
       ]
     },
     {

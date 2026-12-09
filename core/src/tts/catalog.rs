@@ -1239,7 +1239,7 @@ mod tests {
         assert!(ok("https://huggingface.co/x"));
         assert!(ok("https://cdn-lfs.hf.co/x"));
         assert!(ok(
-            "https://github.com/GUSTAVOHOOO/clipes/releases/download/x/y"
+            "https://github.com/gustavo-mazur/clipes/releases/download/x/y"
         ));
         assert!(ok("https://release-assets.githubusercontent.com/x"));
         assert!(!ok("http://github.com/x"));

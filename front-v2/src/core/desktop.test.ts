@@ -56,9 +56,9 @@ describe('helpers desktop (desktop.ts)', () => {
     expect(window.__CLIPES_E2E__.dialogCalls).toHaveLength(1)
     expect(window.__CLIPES_E2E__.dialogCalls[0].kind).toBe('save')
 
-    const abriu = await abrirUrlExterna('https://github.com/GUSTAVOHOOO/clipes/issues/new')
+    const abriu = await abrirUrlExterna('https://github.com/gustavo-mazur/clipes/issues/new')
     expect(abriu).toEqual({ ok: true, copiado: false })
-    expect(window.__CLIPES_E2E__.openedUrls).toEqual(['https://github.com/GUSTAVOHOOO/clipes/issues/new'])
+    expect(window.__CLIPES_E2E__.openedUrls).toEqual(['https://github.com/gustavo-mazur/clipes/issues/new'])
   })
 
   it('no Tauri chama os plugins via invoke e faz fallback para clipboard sem lançar quando opener é recusado pelas capabilities', async () => {
@@ -74,10 +74,10 @@ describe('helpers desktop (desktop.ts)', () => {
     expect(caminho).toBe('C:\\Exports\\diag.txt')
     expect(mockInvoke).toHaveBeenCalledWith('plugin:dialog|save', { options: { defaultPath: 'diag.txt' } })
 
-    const resUrl = await abrirUrlExterna('https://github.com/GUSTAVOHOOO/clipes/blob/master/SECURITY.md')
+    const resUrl = await abrirUrlExterna('https://github.com/gustavo-mazur/clipes/blob/master/SECURITY.md')
     expect(resUrl).toEqual({ ok: false, copiado: true })
     expect(mockInvoke).toHaveBeenCalledWith('plugin:clipboard-manager|write_text', {
-      text: 'https://github.com/GUSTAVOHOOO/clipes/blob/master/SECURITY.md',
+      text: 'https://github.com/gustavo-mazur/clipes/blob/master/SECURITY.md',
     })
 
     const resPasta = await abrirNoSistema('C:\\Exports')
@@ -158,9 +158,9 @@ describe('helpers desktop (desktop.ts)', () => {
 
     expect(await salvarDialogo({ defaultPath: 'relato.txt' })).toBeNull()
 
-    const urlRes = await abrirUrlExterna('https://github.com/GUSTAVOHOOO/clipes/issues/new')
+    const urlRes = await abrirUrlExterna('https://github.com/gustavo-mazur/clipes/issues/new')
     expect(urlRes.ok).toBe(true)
-    expect(openSpy).toHaveBeenCalledWith('https://github.com/GUSTAVOHOOO/clipes/issues/new', '_blank', 'noopener,noreferrer')
+    expect(openSpy).toHaveBeenCalledWith('https://github.com/gustavo-mazur/clipes/issues/new', '_blank', 'noopener,noreferrer')
 
     // abrirNoSistema no navegador não abre caminho local direto, mas copia para a área de transferência sem lançar
     const pathRes = await abrirNoSistema('/exports/lote')

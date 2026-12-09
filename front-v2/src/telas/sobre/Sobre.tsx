@@ -32,7 +32,7 @@ const ABAS_LEGAIS: Aba<AbaLegal>[] = [
   { valor: 'atribuicoes', rotulo: 'Atribuições de terceiros' },
 ]
 
-const URL_REPOSITORIO = 'https://github.com/GUSTAVOHOOO/clipes'
+const URL_REPOSITORIO = 'https://github.com/gustavo-mazur/clipes'
 
 function filtrarAtribuicoes(texto: string, termo: string): string | null {
   const consulta = termo.trim().toLowerCase()

@@ -86,7 +86,7 @@
     }
   ],
   "tts": {
-    "voice_release_base_url": "https://github.com/GUSTAVOHOOO/clipes/releases/download/tts-voices-1",
+    "voice_release_base_url": "https://github.com/gustavo-mazur/clipes/releases/download/tts-voices-1",
     "engines": [
       {
         "id": "pocket-tts",

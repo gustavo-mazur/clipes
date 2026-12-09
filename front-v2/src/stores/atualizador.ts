@@ -184,7 +184,7 @@ export function criarStoreAtualizador(): StoreAtualizador {
       if (behavior === 'mock-available') {
         if (scenario === 'offline') {
           throw new Error(
-            'error sending request for url (https://github.com/GUSTAVOHOOO/clipes/releases/latest/download/latest.json): client error (Connect)',
+            'error sending request for url (https://github.com/gustavo-mazur/clipes/releases/latest/download/latest.json): client error (Connect)',
           )
         }
         if (scenario === 'release-not-found') {
@@ -208,7 +208,7 @@ export function criarStoreAtualizador(): StoreAtualizador {
               }
               if (scenario === 'install-network-error') {
                 throw new Error(
-                  'error sending request for url (https://github.com/GUSTAVOHOOO/clipes/releases/download/v0.2.0/clipes.exe)',
+                  'error sending request for url (https://github.com/gustavo-mazur/clipes/releases/download/v0.2.0/clipes.exe)',
                 )
               }
             },

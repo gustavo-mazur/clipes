@@ -82,8 +82,8 @@ const OPCOES_TIPO: readonly OpcaoTipoRelato[] = [
   },
 ]
 
-const URL_BASE_ISSUES = 'https://github.com/GUSTAVOHOOO/clipes/issues/new'
-const URL_SECURITY_MD = 'https://github.com/GUSTAVOHOOO/clipes/blob/master/SECURITY.md'
+const URL_BASE_ISSUES = 'https://github.com/gustavo-mazur/clipes/issues/new'
+const URL_SECURITY_MD = 'https://github.com/gustavo-mazur/clipes/blob/master/SECURITY.md'
 const LIMITE_BYTES_URL = 8000
 const REGEX_SEGREDO = /token|chave|\bkey\b/i
 
