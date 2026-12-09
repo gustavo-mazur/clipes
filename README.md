@@ -5,19 +5,18 @@
 <br>
 
 **Transforme lives gravadas e vídeos longos em Cortes verticais prontos para postar.**<br>
-Transcrição local, Provedor de IA à sua escolha, legenda karaokê e Reenquadramento 9:16 — feito para **Canais de cortes** e **Canais dark**. Sem nuvem obrigatória, sem marca d'água, sem telemetria.
+Transcrição local, Provedor de IA à sua escolha, legenda karaokê e Reenquadramento 9:16 — feito para **Canais de cortes** e **Canais dark**. Sem nuvem obrigatória, sem marca d'água, sem telemetria.<br>
+App desktop open source em **Rust + TypeScript** ([Tauri 2](https://tauri.app/), React 19, worker Python para ML).
 
 <br>
 
-[![Baixar grátis para Windows e Linux](https://img.shields.io/badge/Baixar_gr%C3%A1tis-Windows_%C2%B7_Linux-ff5a1f?style=for-the-badge&labelColor=1a1b1f)](https://github.com/GUSTAVOHOOO/clipes/releases/latest)
+[![Baixar grátis para Windows e Linux](https://img.shields.io/badge/Baixar_gr%C3%A1tis-Windows_%C2%B7_Linux-ff5a1f?style=for-the-badge&labelColor=1a1b1f)](https://github.com/gustavo-mazur/clipes/releases/latest)
 
 <br>
 
-[![Release](https://img.shields.io/github/v/release/GUSTAVOHOOO/clipes?label=release&color=ff5a1f&labelColor=1a1b1f)](https://github.com/GUSTAVOHOOO/clipes/releases/latest)
-[![CI](https://github.com/GUSTAVOHOOO/clipes/actions/workflows/ci.yml/badge.svg)](https://github.com/GUSTAVOHOOO/clipes/actions/workflows/ci.yml)
-[![Licença](https://img.shields.io/badge/licen%C3%A7a-Apache--2.0-ececee?labelColor=1a1b1f)](LICENSE)
-[![Plataformas](https://img.shields.io/badge/Windows%20%C2%B7%20Linux-ececee?label=plataformas&labelColor=1a1b1f)](#instalação-e-requisitos)
-[![DCO](https://img.shields.io/badge/commits-DCO-ececee?labelColor=1a1b1f)](CONTRIBUTING.md)
+[![Release](https://img.shields.io/github/v/release/gustavo-mazur/clipes?label=release&color=ff5a1f&labelColor=1a1b1f)](https://github.com/gustavo-mazur/clipes/releases/latest)
+[![CI](https://github.com/gustavo-mazur/clipes/actions/workflows/ci.yml/badge.svg)](https://github.com/gustavo-mazur/clipes/actions/workflows/ci.yml)
+[![Licença](https://img.shields.io/github/license/gustavo-mazur/clipes?label=licen%C3%A7a&color=ececee&labelColor=1a1b1f)](LICENSE)
 
 <br>
 
@@ -27,16 +26,21 @@ Transcrição local, Provedor de IA à sua escolha, legenda karaokê e Reenquadr
 [Instalação](#instalação-e-requisitos) ·
 [Guia completo](docs/guia-de-uso.md) ·
 [Arquitetura](#arquitetura) ·
-[Contribuir](#contribuir-e-apoiar) ·
+[Contribuindo](#contribuindo) ·
 [English](#in-english)
 
-<br>
+</div>
 
-<a href="https://github.com/GUSTAVOHOOO/clipes/releases/download/v2.0.0/Clipes-v2-lancamento-16x9.mp4">
+> [!NOTE]
+> **Projeto em construção.** O Clipes está em desenvolvimento ativo: funcionalidades e APIs podem mudar entre versões e ainda pode haver bugs. Achou um problema? [Abra uma issue](https://github.com/gustavo-mazur/clipes/issues/new/choose). Contribuições são bem-vindas (veja [Contribuindo](#contribuindo)).
+
+<div align="center">
+
+<a href="https://github.com/gustavo-mazur/clipes/releases/download/v2.0.0/Clipes-v2-lancamento-16x9.mp4">
   <img src="docs/assets/demo-v2.gif" alt="Demonstração do Clipes v2: Fonte, Transcrição local, Bancada de Revisão com Nota, legenda palavra por palavra e exportação em lote" width="100%">
 </a>
 
-<sub>Clique na prévia para assistir ao vídeo completo em 16:9 (1080p, 30 s) · <a href="https://github.com/GUSTAVOHOOO/clipes/releases/download/v2.0.0/Clipes-v2-lancamento-9x16.mp4">Assista na versão vertical (9:16)</a></sub>
+<sub>Clique na prévia para assistir ao vídeo completo em 16:9 (1080p, 30 s) · <a href="https://github.com/gustavo-mazur/clipes/releases/download/v2.0.0/Clipes-v2-lancamento-9x16.mp4">Assista na versão vertical (9:16)</a></sub>
 
 </div>
 
@@ -54,12 +58,25 @@ Nenhuma etapa é caixa-preta: você revisa antes de exportar, vê a estimativa d
 | **Quem faz a IA** | O modelo fixo do serviço | O **Provedor** que você escolher — modelo local, API ou assinatura via CLI |
 | **Custo** | Assinatura mensal ou créditos por minuto | Grátis com modelo local. Com API paga: estimativa antes, valor real depois e teto por tarefa e por lote |
 | **Nota do Corte** | Um número sem explicação | **Nota** por eixos nomeados, com o motivo escrito para cada eixo |
-| **O que roda por baixo** | Barra de progresso genérica | **Console ao vivo** *(v2.0.1)* mostrando FFmpeg, transcrição, instalação e Tarefas de IA em tempo real, com chaves e caminhos ocultados |
+| **O que roda por baixo** | Barra de progresso genérica | **Console ao vivo** *(desde a v2.0.1)* mostrando FFmpeg, transcrição, instalação e Tarefas de IA em tempo real, com chaves e caminhos ocultados |
 | **Marca d'água** | Comum no plano grátis | Nunca |
 | **Telemetria** | Normalmente ligada | Não existe. Relatos só saem se você revisar e enviar |
 | **Código e dados** | Fechado e preso à nuvem | [Apache-2.0](LICENSE) e **Projeto** portátil em pasta `.clipes` com SQLite |
 
 > **A v2 troca a interface, não o núcleo.** As telas foram refeitas do zero sobre o mesmo núcleo em Rust, o mesmo formato de Projeto e os mesmos Provedores da [v1.0.0](docs/releases/v1.0.0.md) (veja as [notas da v2.0.0](docs/releases/v2.0.0.md)). **Projetos criados na v1 abrem direto na v2** em **Início → Abrir pasta `.clipes`**.
+
+## Resultados medidos
+
+Números que saem de benchmarks e relatórios versionados no repositório, não de estimativa:
+
+| O que | Resultado | Fonte |
+|---|---|---|
+| Transcrição em GPU (`faster-whisper large-v3-turbo`, `int8_float16`) | WER agregado 30,06% e RTF 0,197 | [`benchmark-transcricao`](docs/research/2026-11-14-benchmark-transcricao.md) |
+| Transcrição só com CPU (`small`, `int8`) | WER agregado 39,21% e RTF 0,836 | idem |
+| Preview do Editor numa Fonte de 2 h | Busca direta ~277 ms; com proxy de GOP curto por Corte, ~33 ms | [ADR-0004](docs/adr/0004-stack-tauri-react-nucleo-rust-worker-python.md) |
+| Detecção da câmera do streamer (Jogo + Webcam) | Acertos de 1 para 12 num banco de 13 lives reais | [notas da v2.0.2](docs/releases/v2.0.2.md) |
+
+Limites declarados: o benchmark de transcrição usa amostra pequena e referência com viés (a própria pesquisa recomenda o modelo "provisoriamente"), e a detecção de câmera ainda pode errar quando a câmera muda de lugar no meio do Corte.
 
 ## Como funciona
 
@@ -73,7 +90,7 @@ flowchart LR
 1. **Importe a Fonte e transcreva localmente.** Traga um arquivo do disco ou cole a URL de um VOD (`yt-dlp` baixado sob demanda) registrando a **Permissão** do criador. O **Motor de transcrição** padrão roda `faster-whisper` na sua GPU NVIDIA ou CPU a US$ 0,00, com checkpoint por blocos — ou via Groq remoto, se você optar e confirmar o custo.
 2. **Selecione e revise sem tirar a mão do teclado.** Escolha **Corte direto** ou **Vídeo transformado**, combine sinais locais (energia do áudio e replay do chat do YouTube) com o **Perfil de Provedor** desejado e aprove ou ajuste candidatos na **Bancada de Revisão** (`A`/`R`, `I`/`O`, `Ctrl+Z`, `Enter`) vendo o preview 9:16 e a **Nota** explicada por eixos.
 3. **Edite, transforme e empacote.** Ajuste bordas encaixadas em **Frase** (`Alt` libera quadro a quadro), aplique **Reenquadramento** 9:16 com detecção de rosto (YuNet) em cinco **Layouts**, legenda karaokê (com tradução PT-BR ↔ EN), remoção de silêncios e áudio. Em **Vídeo transformado**, a aba **Transformar** exige sua aprovação do **Roteiro** antes da **Narração** (Pocket TTS local, teleprompter ou áudio importado). Em **Empacotar**, feche capa PNG, título, descrição com crédito protegido da Fonte e tags.
-4. **Exporte em lote com visibilidade total.** Renderize um Corte (`Ctrl+E`) ou todos os aprovados pela **Mesa de Prontidão** com FFmpeg + libass, normalização a -14 LUFS e encoder de hardware (NVENC, QSV, AMF ou x264). Acompanhe tudo na **Fila de Jobs** (`Ctrl+J`) e no **Console ao vivo** *(novidade da v2.0.1)* — que exibe FFmpeg, transcrição, instalação de Componentes e Tarefas de IA em tempo real, ocultando chaves e caminhos do sistema automaticamente.
+4. **Exporte em lote com visibilidade total.** Renderize um Corte (`Ctrl+E`) ou todos os aprovados pela **Mesa de Prontidão** com FFmpeg + libass, normalização a -14 LUFS e encoder de hardware (NVENC, QSV, AMF ou x264). Acompanhe tudo na **Fila de Jobs** (`Ctrl+J`) e no **Console ao vivo** *(desde a v2.0.1)* — que exibe FFmpeg, transcrição, instalação de Componentes e Tarefas de IA em tempo real, ocultando chaves e caminhos do sistema automaticamente.
 
 Quer ver cada tela e todos os atalhos em detalhe? Leia o **[Guia de uso completo](docs/guia-de-uso.md)** (vocabulário no [GLOSSARY.md](GLOSSARY.md)).
 
@@ -105,13 +122,13 @@ Detalhes nos registros [ADR-0009](docs/adr/0009-custo-orcamento-e-auditoria-de-c
 
 ## Instalação e requisitos
 
-Baixe o instalador mais recente na **[página de releases](https://github.com/GUSTAVOHOOO/clipes/releases/latest)**. O aplicativo verifica e instala atualizações assinadas automaticamente.
+Baixe o instalador mais recente na **[página de releases](https://github.com/gustavo-mazur/clipes/releases/latest)**. O aplicativo verifica e instala atualizações assinadas automaticamente.
 
 | Sistema | Pacote | Requisitos |
 |---|---|---|
 | **Windows 10 e 11** (x64) | Instalador `.exe` (NSIS, instala para o usuário atual sem administrador) | WebView2 (já vem no Windows 11). GPU NVIDIA opcional |
 | **Linux** (x64) | `.AppImage` ou `.deb` | GStreamer do sistema para o preview (o `.deb` já declara as dependências). GPU NVIDIA opcional |
-| **macOS** | Ainda não | Acompanhe em [#301](https://github.com/GUSTAVOHOOO/clipes/issues/301) |
+| **macOS** | Ainda não | Acompanhe em [#301](https://github.com/gustavo-mazur/clipes/issues/301) |
 
 Na primeira abertura, o **Assistente de primeiro uso** instala o FFmpeg e o Motor de transcrição local (~0,5 GB na CPU ou ~1,6 GB na GPU). Recursos opcionais (`yt-dlp`, YuNet, Pocket TTS) são baixados sob demanda em **Configurações → Componentes**, sempre com tamanho, licença e conferência por SHA-256.
 
@@ -120,7 +137,7 @@ Na primeira abertura, o **Assistente de primeiro uso** instala o FFmpeg e o Moto
 
 <br>
 
-O instalador `.exe` do Windows ainda não possui certificado de assinatura de código — a assinatura pela SignPath Foundation está planejada em [#24](https://github.com/GUSTAVOHOOO/clipes/issues/24), mas ainda não está configurada no fluxo de release (apenas os pacotes do updater recebem assinatura Ed25519 do Tauri). Por isso, o SmartScreen pode avisar que o aplicativo é desconhecido.
+O instalador `.exe` do Windows ainda não possui certificado de assinatura de código — a assinatura pela SignPath Foundation foi discutida em [#24](https://github.com/gustavo-mazur/clipes/issues/24), mas não está configurada no fluxo de release (apenas os pacotes do updater recebem assinatura Ed25519 do Tauri). Por isso, o SmartScreen pode avisar que o aplicativo é desconhecido.
 
 Antes de executar, confira o arquivo com o `SHA256SUMS.txt` publicado na mesma release:
 
@@ -189,6 +206,32 @@ flowchart TB
 
 **Feito com medição:** as escolhas de modelo, tamanho de **Janela de seleção** (15 min com 3 min de sobreposição) e sinais locais vêm de benchmarks reproduzíveis em [`benchmarks/`](benchmarks/) com relatórios em [`docs/research/`](docs/research/).
 
+### Decisões técnicas e trade-offs
+
+| Decisão | Escolha | Alternativa descartada | Por quê, e o que custa |
+|---|---|---|---|
+| Shell desktop | Tauri 2 (WebView do sistema) | Electron | Um protótipo mostrou que o WebView2 dá conta do editor desde que o preview use proxy de GOP curto. Custo: o preview depende do WebView e do GStreamer no Linux ([ADR-0004](docs/adr/0004-stack-tauri-react-nucleo-rust-worker-python.md)) |
+| Quem executa efeitos | Núcleo Rust é dono de dados, fila, processos e chaves; a UI só exibe | UI chamando Provedores direto | A UI nunca lê chaves nem abre processos. Custo: um protocolo de comandos entre UI e núcleo para manter |
+| ML | Worker Python único, baixado sob demanda via `uv`, um modelo por vez | Python empacotado no instalador; um processo por modelo | Instalador leve e VRAM dividida na fila (transcrição, reenquadramento, render). Custo: primeiro uso baixa componentes (~0,5 GB na CPU ou ~1,6 GB na GPU) |
+| Persistência | Projeto portátil: pasta `.clipes` com SQLite (WAL e FTS5), núcleo como único escritor | Banco central; pasta de JSON; DuckDB; SurrealDB | Portátil, transacional e com busca na Transcrição. Custo: migrações próprias e backups rotativos feitos pelo app ([ADR-0005](docs/adr/0005-projeto-portatil-com-sqlite.md)) |
+| Tarefas de IA | Workflows fixos em Rust, sem agente e sem tool calling; o modelo só devolve IDs de Frase e texto, e os tempos nunca passam por ele | Frameworks de agentes; agente autônomo com ferramentas | Custo previsível, auditoria num lugar só e superfície menor de prompt injection. Custo: cada tarefa nova é código, não configuração ([ADR-0007](docs/adr/0007-tarefas-de-ia-como-workflows-fixos-no-nucleo.md)) |
+| Contrato com o Provedor | Schema mínimo no fio e validação completa no núcleo | Enviar o schema completo; confiar só no schema nativo | Funciona igual com OpenAI, Anthropic, Gemini e modelos locais, que aceitam subconjuntos diferentes de JSON Schema ([ADR-0008](docs/adr/0008-contrato-de-saida-estruturada-agnostico-de-provedor.md)) |
+| Render | FFmpeg + libass sob demanda, com paridade entre preview e exportação | Render por captura de frames em Chrome headless (HyperFrames); Remotion | Evita empacotar um Chromium e roda bem em máquina modesta. Custo: reimplementar legenda karaokê e ducking ([ADR-0002](docs/adr/0002-hyperframes-como-referencia-render-ffmpeg-libass.md)) |
+
+### Testes e qualidade
+
+O CI roda por caminho alterado (PR) ou tudo em Windows + Ubuntu (push na `master`), e o job agregador `ci-ok` consolida o resultado. O que existe hoje:
+
+| Camada | O que roda | Escala (no commit da v2.0.2) |
+|---|---|---|
+| Núcleo Rust | `cargo test --workspace`, mais testes das métricas de benchmark em Python | cerca de 650 funções de teste (`#[test]` e `#[tokio::test]`) em ~180 arquivos |
+| Interface v2 | `typecheck`, `build`, Vitest e Playwright contra o núcleo simulado | ~115 arquivos `.test`/`.spec` em `front-v2/` (Vitest e Playwright em `front-v2/e2e/`) |
+| App real | E2E com `tauri-driver` + WebdriverIO (Windows e Ubuntu quando o diff toca o app) | fluxos em [`docs/contribuindo/testes-e2e.md`](docs/contribuindo/testes-e2e.md) |
+| Worker de ML | `pytest` e verificação de licenças do ambiente Python fixado | 17 arquivos de teste em Python (worker e benchmarks) |
+| Licenças e dependências | `cargo-deny` (licenças, bans, advisories, sources) e checagem das licenças JS de produção | roda em todo PR |
+
+Fluxo de contribuição: Conventional Commits, PRs (mais de 280 já integrados) e DCO (`Signed-off-by`).
+
 <details>
 <summary><b>Decisões de arquitetura (ADRs 0001–0010) e mapa do repositório</b></summary>
 
@@ -224,16 +267,17 @@ flowchart TB
 ### Roadmap
 
 - [x] **v1.0**: núcleo completo, Corte direto e Vídeo transformado, instaladores para Windows e Linux
-- [x] **v2.0**: interface refeita do zero sobre o mesmo núcleo ([#288](https://github.com/GUSTAVOHOOO/clipes/issues/288))
-- [x] **Console ao vivo** *(sai na v2.0.1)*: acompanhamento em tempo real de FFmpeg, transcrição, instalação e Tarefas de IA com redação de segredos
-- [ ] Seleção de Cortes guiada por sinais locais, com o Provedor refinando candidatos ([#319](https://github.com/GUSTAVOHOOO/clipes/issues/319))
-- [ ] macOS ([#301](https://github.com/GUSTAVOHOOO/clipes/issues/301))
-- [ ] Servidor MCP para agentes ([#192](https://github.com/GUSTAVOHOOO/clipes/issues/192)), clonagem de voz ([#214](https://github.com/GUSTAVOHOOO/clipes/issues/214)) e demais itens em [melhorias futuras](docs/futuro.md)
+- [x] **v2.0**: interface refeita do zero sobre o mesmo núcleo ([#288](https://github.com/gustavo-mazur/clipes/issues/288))
+- [x] **Console ao vivo** *(v2.0.1)*: acompanhamento em tempo real de FFmpeg, transcrição, instalação e Tarefas de IA com redação de segredos
+- [x] **Jogo + Webcam** *(v2.0.2)*: detecção da câmera do streamer reescrita; em um banco de 13 lives reais, os acertos foram de 1 para 12 ([notas da v2.0.2](docs/releases/v2.0.2.md))
+- [ ] Seleção de Cortes guiada por sinais locais, com o Provedor refinando candidatos ([#319](https://github.com/gustavo-mazur/clipes/issues/319))
+- [ ] macOS ([#301](https://github.com/gustavo-mazur/clipes/issues/301))
+- [ ] Servidor MCP para agentes ([#192](https://github.com/gustavo-mazur/clipes/issues/192)), clonagem de voz ([#214](https://github.com/gustavo-mazur/clipes/issues/214)) e demais itens em [melhorias futuras](docs/futuro.md)
 
 ## Ajuda e perguntas frequentes
 
-- **Dúvidas de uso:** [Discussions](https://github.com/GUSTAVOHOOO/clipes/discussions) e [Guia de uso](docs/guia-de-uso.md).
-- **Bugs ou ideias:** [abra uma issue](https://github.com/GUSTAVOHOOO/clipes/issues/new/choose) ou use **Relatos** dentro do app, que monta um diagnóstico filtrado para você revisar antes de enviar.
+- **Dúvidas de uso:** [Discussions](https://github.com/gustavo-mazur/clipes/discussions) e [Guia de uso](docs/guia-de-uso.md).
+- **Bugs ou ideias:** [abra uma issue](https://github.com/gustavo-mazur/clipes/issues/new/choose) (veja [Contribuindo](#contribuindo)) ou use **Relatos** dentro do app, que monta um diagnóstico filtrado para você revisar antes de enviar.
 - **Vulnerabilidades:** siga o [SECURITY.md](SECURITY.md) (não abra issue pública).
 
 <details>
@@ -242,7 +286,7 @@ flowchart TB
 <br>
 
 - **Windows sem assinatura de código:** o instalador NSIS ainda não tem certificado Authenticode (apenas os pacotes do updater são assinados); confira o hash em `SHA256SUMS.txt`.
-- **macOS** ainda sem instalador ([#301](https://github.com/GUSTAVOHOOO/clipes/issues/301)).
+- **macOS** ainda sem instalador ([#301](https://github.com/gustavo-mazur/clipes/issues/301)).
 - **Linux AppImage** depende do GStreamer do sistema para o preview.
 - **Provedores via CLI** (Codex, Claude Code, OpenCode) seguem experimentais.
 - **YouTube com restrição de idade:** o app detecta e orienta a baixar o vídeo e importar como arquivo local.
@@ -304,14 +348,31 @@ Não. Um Projeto é uma pasta `.clipes` com um banco SQLite e os arquivos gerado
 
 </details>
 
-## Contribuir e apoiar
+## Contribuindo
 
-Se o Clipes ajudou no seu fluxo de cortes ou você acompanha o desenvolvimento, deixar uma estrela no repositório ajuda outras pessoas a encontrarem o projeto.
+O Clipes é open source ([Apache-2.0](LICENSE)) e está aberto a contribuições: de uma correção de texto a um novo Provedor. Se ele ajudou no seu fluxo de cortes, uma estrela no repositório também ajuda outras pessoas a encontrarem o projeto.
 
-Contribuições são bem-vindas — de correção de texto a um novo Provedor:
+### Reportar um bug ou sugerir uma melhoria
+
+1. Procure nas [issues](https://github.com/gustavo-mazur/clipes/issues) se já existe algo parecido.
+2. Se não existir, [abra uma issue](https://github.com/gustavo-mazur/clipes/issues/new/choose) e escolha o formulário: **bug**, **ideia** ou **Provedor/modelo**. Também dá para usar **Relatos** dentro do app, que monta um diagnóstico filtrado para você revisar antes de enviar.
+3. Descreva o que aconteceu (ou o que você quer), a versão do app e o sistema. Issues são públicas: não inclua chaves nem dados privados.
+4. Dúvidas de uso vão em [Discussions](https://github.com/gustavo-mazur/clipes/discussions). Vulnerabilidades seguem o [SECURITY.md](SECURITY.md), sem issue pública.
+
+### Enviar um Pull Request
+
+1. Para mudanças maiores, abra ou comente uma issue antes, para alinhar o rumo.
+2. Faça um fork e crie uma branch a partir de `master`.
+3. Use [Conventional Commits](https://www.conventionalcommits.org/pt-br/) (`feat:`, `fix:`, `docs:`, `chore:`...) e assine cada commit com `git commit -s` ([DCO](https://developercertificate.org/)).
+4. Rode os testes da área que você tocou (tabela abaixo). O CI precisa ficar verde (`ci-ok` e `DCO`) para o PR ser integrado.
+5. Abra o PR para `master` explicando o que mudou, a issue relacionada e como testou.
+
+Os detalhes ficam no [guia de contribuição](CONTRIBUTING.md) e em [`docs/contribuindo/`](docs/contribuindo/). Ao participar, você concorda em seguir o [Código de Conduta](CODE_OF_CONDUCT.md).
+
+### Rodar o projeto localmente
 
 ```sh
-git clone https://github.com/GUSTAVOHOOO/clipes.git
+git clone https://github.com/gustavo-mazur/clipes.git
 cd clipes
 bun install
 bun install --cwd design-system-v2
@@ -331,13 +392,12 @@ Requisitos para desenvolver: Rust estável, [Bun](https://bun.sh/) e os [pré-re
 | `cargo test -p clipes-core` | Testes do núcleo em Rust |
 | `bun run test:e2e` | Testes E2E no app Tauri real ([guia](docs/contribuindo/testes-e2e.md)) |
 
-Antes do primeiro PR:
+Referências úteis:
 
-1. Leia o [guia de contribuição](CONTRIBUTING.md). Todo commit exige `Signed-off-by` (`git commit -s`, [DCO](https://developercertificate.org/)).
-2. Siga os termos do [glossário](GLOSSARY.md).
-3. Para a interface, consulte o [`DESIGN.md`](DESIGN.md) e a [arquitetura da v2](docs/produto/front-v2/01-arquitetura.md).
-4. Guias de extensão: [Provedor](docs/contribuindo/provedor.md), [Motor de transcrição](docs/contribuindo/motor-de-transcricao.md), [Tarefa de IA](docs/contribuindo/tarefa-de-ia.md) e [OpenCode](docs/contribuindo/opencode.md).
-5. Discorda de um ADR? Abra uma issue com a evidência — os ADRs valem até um fato novo mostrar o contrário.
+- Siga os termos do [glossário](GLOSSARY.md).
+- Para a interface, consulte o [`DESIGN.md`](DESIGN.md) e a [arquitetura da v2](docs/produto/front-v2/01-arquitetura.md).
+- Guias de extensão: [Provedor](docs/contribuindo/provedor.md), [Motor de transcrição](docs/contribuindo/motor-de-transcricao.md), [Tarefa de IA](docs/contribuindo/tarefa-de-ia.md) e [OpenCode](docs/contribuindo/opencode.md).
+- Discorda de um ADR? Abra uma issue com a evidência: os ADRs valem até um fato novo mostrar o contrário.
 
 <details>
 <summary><b>Para mantenedores: publicar uma release</b></summary>
@@ -356,6 +416,8 @@ Tags `catalog-N` publicam o catálogo de modelos assinado (Ed25519) por outro fl
 
 Distribuído sob a licença [Apache-2.0](LICENSE). Dependências e modelos seguem o [ADR-0003](docs/adr/0003-licenca-apache-ffmpeg-sob-demanda-e-politica-de-modelos.md), com avisos de terceiros em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
+**Autor:** Gustavo Romagnoli Mazur, estudante de Ciência da Computação na UTFPR (Santa Helena), dev full-stack e cofundador da TraceFarm. [GitHub](https://github.com/gustavo-mazur) · [LinkedIn](https://www.linkedin.com/in/gustavo-mazur-a55863325/)
+
 Construído sobre projetos open source mantidos pela comunidade: [Tauri](https://tauri.app/), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [FFmpeg](https://ffmpeg.org/), [libass](https://github.com/libass/libass), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [Silero VAD](https://github.com/snakers4/silero-vad), [YuNet](https://github.com/opencv/opencv_zoo) e [Pocket TTS](https://github.com/kyutai-labs/pocket-tts).
 
 ---
@@ -366,10 +428,12 @@ Construído sobre projetos open source mantidos pela comunidade: [Tauri](https:/
 
 - **Local first.** Transcription runs on your PC with `faster-whisper` (NVIDIA GPU or CPU). Your video never leaves the machine.
 - **Bring your own AI.** Use a local model (Ollama, LM Studio), an API (OpenAI, Anthropic, Gemini, any OpenAI-compatible endpoint), or a CLI subscription you already pay for (Codex, Claude Code, OpenCode — experimental). A "Local only" switch blocks remote calls per task or per project.
-- **Transparent costs and live execution.** See the estimated cost before each paid call, real cost after, budget caps, audit trail, and *(coming in v2.0.1)* a **Live Console** streaming FFmpeg, transcription, component setup, and AI tasks in real time with API keys and paths automatically redacted.
+- **Transparent costs and live execution.** See the estimated cost before each paid call, real cost after, budget caps, audit trail, and, since v2.0.1, a **Live Console** streaming FFmpeg, transcription, component setup, and AI tasks in real time with API keys and paths automatically redacted.
 - **Explainable picks and full editor.** Every suggested clip includes a score broken down by named criteria with written reasons, phrase-snapping trims, silence removal, karaoke captions, 9:16 reframing with face detection, and FFmpeg + libass batch export. No watermark, no telemetry.
 
-Download the latest installers for Windows and Linux on the [releases page](https://github.com/GUSTAVOHOOO/clipes/releases/latest) or watch the launch video in [16:9](https://github.com/GUSTAVOHOOO/clipes/releases/download/v2.0.0/Clipes-v2-lancamento-16x9.mp4) / [9:16](https://github.com/GUSTAVOHOOO/clipes/releases/download/v2.0.0/Clipes-v2-lancamento-9x16.mp4). The app and docs are written in Brazilian Portuguese; issues, PRs, and stars from everywhere are welcome.
+Download the latest installers for Windows and Linux on the [releases page](https://github.com/gustavo-mazur/clipes/releases/latest) or watch the launch video in [16:9](https://github.com/gustavo-mazur/clipes/releases/download/v2.0.0/Clipes-v2-lancamento-16x9.mp4) / [9:16](https://github.com/gustavo-mazur/clipes/releases/download/v2.0.0/Clipes-v2-lancamento-9x16.mp4). The app and docs are written in Brazilian Portuguese; issues, PRs, and stars from everywhere are welcome. See [Contribuindo](#contribuindo) and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+> **Work in progress.** Clipes is under active development: features and APIs may change and there may be bugs. Please [open an issue](https://github.com/gustavo-mazur/clipes/issues/new/choose) if something breaks.
 
 <div align="center">
 <br>
