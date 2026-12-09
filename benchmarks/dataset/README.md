@@ -1,6 +1,6 @@
 # Dataset dos benchmarks de transcrição e seleção
 
-Este conjunto usa os cinco links do [#28](https://github.com/GUSTAVOHOOO/clipes/issues/28), mais seis Fontes adicionais indicadas pelo desenvolvedor. Os arquivos de áudio são usados apenas para medição e não são redistribuídos. O manifesto registra a origem, a data, o formato e o SHA-256 de cada arquivo; mantenha a mídia fora do Git.
+Este conjunto usa os cinco links do [#28](https://github.com/gustavo-mazur/clipes/issues/28), mais seis Fontes adicionais indicadas pelo desenvolvedor. Os arquivos de áudio são usados apenas para medição e não são redistribuídos. O manifesto registra a origem, a data, o formato e o SHA-256 de cada arquivo; mantenha a mídia fora do Git.
 
 Os cinco links originais são vídeos publicados, e não VODs de live segundo os metadados do YouTube. As três lives e os três vídeos extras estão identificados no manifesto. As lives têm 38 segmentos de publicações humanas localizados por áudio: 14 no Paulinho, 11 em GTA 5 e 13 em GTA 4. Os oito guias/vídeos editados têm zero, com o motivo registrado por Fonte; uma lista vazia não demonstra inexistência de Cortes. A referência de recall usa apenas itens revisados e requer atenção a cenas sobrepostas entre publicações.
 

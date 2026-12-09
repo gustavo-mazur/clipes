@@ -6,7 +6,7 @@ O [ADR-0004](../adr/0004-stack-tauri-react-nucleo-rust-worker-python.md) prevê 
 
 ## Propor e implementar
 
-1. Abra uma proposta pelo formulário [Propor Provedor ou modelo](https://github.com/GUSTAVOHOOO/clipes/issues/new?template=provedor-modelo.yml), identificando o Motor, seus modelos, finalidade, requisitos de hardware, documentação e se é local ou remoto.
+1. Abra uma proposta pelo formulário [Propor Provedor ou modelo](https://github.com/gustavo-mazur/clipes/issues/new?template=provedor-modelo.yml), identificando o Motor, seus modelos, finalidade, requisitos de hardware, documentação e se é local ou remoto.
 2. Documente as licenças do código e dos pesos, inclusive permissão para uso comercial. Componentes e modelos baixados precisam atender ao [ADR-0003](../adr/0003-licenca-apache-ffmpeg-sob-demanda-e-politica-de-modelos.md); a licença e atribuições devem ser apresentadas conforme esse ADR.
 3. Ao implementar, respeite a fila e o protocolo do núcleo e preserve os timestamps por palavra. Cubra resultados, progresso, cancelamento e erros pelo núcleo, sem usar credenciais ou serviços pagos reais nos testes. O worker entrega os resultados ao núcleo, que é o único escritor do banco ([ADR-0005](../adr/0005-projeto-portatil-com-sqlite.md)).
 4. Descreva como testar e abra um PR seguindo [CONTRIBUTING.md](../../CONTRIBUTING.md).

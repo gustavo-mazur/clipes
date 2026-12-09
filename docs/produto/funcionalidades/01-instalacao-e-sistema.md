@@ -134,7 +134,7 @@ Conforme o ADR-0004 e sua emenda de 16/11/2026:
 
 Conforme `core/src/components/catalog.rs`:
 - **Fallback offline garantido:** o app embute `catalog/models.json` na compilação (versão inicial `1`).
-- **Atualização remota segura:** `components.catalog.check` consulta `https://api.github.com/repos/GUSTAVOHOOO/clipes/releases?per_page=100` (apenas HTTPS e domínios GitHub permitidos, limite de 1 MiB), procura releases não rascunho com tag `catalog-<N>`, baixa `catalog.json` e a assinatura destacada `catalog.json.sig` (128 caracteres hex = 64 bytes).
+- **Atualização remota segura:** `components.catalog.check` consulta `https://api.github.com/repos/gustavo-mazur/clipes/releases?per_page=100` (apenas HTTPS e domínios GitHub permitidos, limite de 1 MiB), procura releases não rascunho com tag `catalog-<N>`, baixa `catalog.json` e a assinatura destacada `catalog.json.sig` (128 caracteres hex = 64 bytes).
 - **Verificação criptográfica e anti-rollback:** verifica a assinatura Ed25519 contra a chave pública embutida `CATALOG_PUBLIC_KEY_HEX`, rejeita versões menores que a conhecida (ou versão `0`), valida licenças comerciais permitidas (ADR-0003), revisões Git de 40 hexadecimais, URLs apenas de domínios permitidos (`huggingface.co`, `hf.co`, `github.com`, `githubusercontent.com`), tamanhos positivos e hashes SHA-256 válidos.
 - **Persistência:** grava atomicamente em `<settings.data_dir>/catalog/catalog.json` e `catalog.json.sig`. Se os arquivos em cache forem adulterados ou corrompidos, `load_active_catalog` volta automaticamente para o catálogo embutido e expõe um aviso (`warning` / `warningCode`).
 

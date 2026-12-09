@@ -1,6 +1,6 @@
 # Revisão humana do dataset
 
-**As referências sem marcação permanecem provisórias.** Itens marcados como revisados por agente têm limitações e spans incertos registrados no manifesto e na Transcrição, conforme o [README](README.md). Para revisão humana, ouça a Fonte, corrija palavras e tempos e confirme as condições de áudio. Os proxies de nível/VAD e a detecção de idioma exigem conferência. Registre correções e aprovação no [#29](https://github.com/GUSTAVOHOOO/clipes/issues/29).
+**As referências sem marcação permanecem provisórias.** Itens marcados como revisados por agente têm limitações e spans incertos registrados no manifesto e na Transcrição, conforme o [README](README.md). Para revisão humana, ouça a Fonte, corrija palavras e tempos e confirme as condições de áudio. Os proxies de nível/VAD e a detecção de idioma exigem conferência. Registre correções e aprovação no [#29](https://github.com/gustavo-mazur/clipes/issues/29).
 
 Os Cortes abaixo são segmentos >=10 s confirmados por áudio, incluindo compilações. Cada linha identifica a publicação e os intervalos no clipe e na Fonte; o score é a menor correlação das âncoras de seis segundos, não uma probabilidade. Confira os links, as bordas conservadoras e a edição completa; publicações distintas podem reutilizar a mesma cena.
 

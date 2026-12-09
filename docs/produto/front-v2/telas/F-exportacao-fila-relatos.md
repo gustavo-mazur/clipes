@@ -526,7 +526,7 @@ O Store único da Fila de Jobs assina `listen('core-progress', ...)` no arranque
   * Botão *"Enviar para Relatos"* dentro do detalhe técnico recolhido de erros em qualquer tela.
 * **Para onde vai:**
   * Navegação livre de volta ao Projeto aberto ou `#/inicio` pelo Shell.
-  * Ação externa (navegador do SO via `openUrl`): abre `https://github.com/GUSTAVOHOOO/clipes/issues/new?...` ou `SECURITY.md` (Private vulnerability reporting).
+  * Ação externa (navegador do SO via `openUrl`): abre `https://github.com/gustavo-mazur/clipes/issues/new?...` ou `SECURITY.md` (Private vulnerability reporting).
 
 ### 3.2 Layout por zonas
 
@@ -590,7 +590,7 @@ A tela usa largura de leitura confortável (`≤ 68 ch` no formulário, centrali
     * Campo `<textarea>` editável com o bloco de diagnóstico (`diagnostic`), permitindo ao usuário apagar ou editar qualquer linha antes de copiar, exportar ou enviar.
     * Validação do tamanho da URL do GitHub (`8.000` bytes UTF-8): se `issueUrl(fullText)` exceder 8.000 bytes e `include` estiver ligado, o app copia automaticamente `diagnostic` para a área de transferência, preenche a URL apenas com `description` + aviso *"Diagnóstico copiado para a área de transferência — cole aqui"* e notifica o usuário. Se mesmo assim ultrapassar 8.000 bytes, orienta usar **"Copiar texto"**.
 * **Nota de segurança:**
-  * Link externo para `https://github.com/GUSTAVOHOOO/clipes/blob/master/SECURITY.md` (*"Reportar vulnerabilidade de segurança em privado"*).
+  * Link externo para `https://github.com/gustavo-mazur/clipes/blob/master/SECURITY.md` (*"Reportar vulnerabilidade de segurança em privado"*).
 
 ### 3.4 Ações
 

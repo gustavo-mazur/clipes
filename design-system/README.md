@@ -1,6 +1,6 @@
 # Clipes · design system Foco
 
-Demonstração interativa da direção aprovada no [#22](https://github.com/GUSTAVOHOOO/clipes/issues/22). Roda localmente, sem conta e sem serviço de processamento.
+Demonstração interativa da direção aprovada no [#22](https://github.com/gustavo-mazur/clipes/issues/22). Roda localmente, sem conta e sem serviço de processamento.
 
 ```powershell
 bun install
