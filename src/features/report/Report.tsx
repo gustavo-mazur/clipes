@@ -8,7 +8,7 @@ import { texts } from './texts';
 
 type Kind = 'bug' | 'idea' | 'provider';
 const templates: Record<Kind, string> = { bug: 'bug.yml', idea: 'ideia.yml', provider: 'provedor-modelo.yml' };
-const base = 'https://github.com/GUSTAVOHOOO/clipes/issues/new';
+const base = 'https://github.com/gustavo-mazur/clipes/issues/new';
 export function Report() {
   const t = useText(texts);
   const [kind, setKind] = useState<Kind>('bug');

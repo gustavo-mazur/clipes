@@ -275,7 +275,7 @@ describe('Relatos (#/relatos)', () => {
     await waitFor(() => {
       expect(mockCopiarTexto).toHaveBeenCalledWith(diagGrande)
       expect(mockAbrirUrlExterna).toHaveBeenCalledWith(
-        expect.stringContaining('https://github.com/GUSTAVOHOOO/clipes/issues/new'),
+        expect.stringContaining('https://github.com/gustavo-mazur/clipes/issues/new'),
       )
     })
     const urlChamada = mockAbrirUrlExterna.mock.calls[0][0] as string

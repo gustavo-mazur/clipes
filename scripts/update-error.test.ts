@@ -11,7 +11,7 @@ const NOTICE = 'Atualizações sem assinatura válida são recusadas.';
 describe('UpdateNotice error classification', () => {
   it('ignores connectivity and offline errors during automatic startup check', () => {
     const connectivityErrors = [
-      new Error('error sending request for url (https://github.com/GUSTAVOHOOO/clipes/releases/latest/download/latest.json): client error (Connect)'),
+      new Error('error sending request for url (https://github.com/gustavo-mazur/clipes/releases/latest/download/latest.json): client error (Connect)'),
       new Error('Could not fetch a valid release JSON from the remote'),
       new Error('dns error: failed to lookup address information'),
       new Error('operation timed out'),

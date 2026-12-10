@@ -21,7 +21,7 @@ use std::{
 
 const EMBEDDED_CATALOG_JSON: &str = include_str!("../../../catalog/models.json");
 const DEFAULT_RELEASES_URL: &str =
-    "https://api.github.com/repos/GUSTAVOHOOO/clipes/releases?per_page=100";
+    "https://api.github.com/repos/gustavo-mazur/clipes/releases?per_page=100";
 const MAX_CATALOG_BYTES: u64 = 1_048_576;
 const CATALOG_DIR_NAME: &str = "catalog";
 const CATALOG_FILE_NAME: &str = "catalog.json";
