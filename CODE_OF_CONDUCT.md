@@ -36,7 +36,7 @@ Este Código de Conduta se aplica em todos os espaços da comunidade e também q
 
 ## Aplicação
 
-Casos de comportamento abusivo, assediador ou inaceitável podem ser relatados ao mantenedor do projeto pelo perfil do GitHub [`gustavo-mazur`](https://github.com/gustavo-mazur) ou pelo [LinkedIn](https://www.linkedin.com/in/gustavo-mazur-a55863325/). Todas as reclamações serão analisadas e investigadas de forma rápida e justa.
+Casos de comportamento abusivo, assediador ou inaceitável podem ser relatados ao mantenedor do projeto pelo perfil do GitHub [`gustavo-mazur`](https://github.com/gustavo-mazur) ou pelo [LinkedIn](https://www.linkedin.com/in/gustavo-romagnoli-mazur/). Todas as reclamações serão analisadas e investigadas de forma rápida e justa.
 
 Todos os líderes da comunidade são obrigados a respeitar a privacidade e a segurança de quem relatar um incidente.
 
