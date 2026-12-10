@@ -416,7 +416,7 @@ Tags `catalog-N` publicam o catálogo de modelos assinado (Ed25519) por outro fl
 
 Distribuído sob a licença [Apache-2.0](LICENSE). Dependências e modelos seguem o [ADR-0003](docs/adr/0003-licenca-apache-ffmpeg-sob-demanda-e-politica-de-modelos.md), com avisos de terceiros em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-**Autor:** Gustavo Romagnoli Mazur, estudante de Ciência da Computação na UTFPR (Santa Helena), dev full-stack e cofundador da TraceFarm. [GitHub](https://github.com/gustavo-mazur) · [LinkedIn](https://www.linkedin.com/in/gustavo-mazur/)
+**Autor:** Gustavo Romagnoli Mazur, estudante de Ciência da Computação na UTFPR (Santa Helena), dev full-stack e cofundador da TraceFarm. [GitHub](https://github.com/gustavo-mazur) · [LinkedIn](https://www.linkedin.com/in/gustavo-mazur-a55863325/)
 
 Construído sobre projetos open source mantidos pela comunidade: [Tauri](https://tauri.app/), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [FFmpeg](https://ffmpeg.org/), [libass](https://github.com/libass/libass), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [Silero VAD](https://github.com/snakers4/silero-vad), [YuNet](https://github.com/opencv/opencv_zoo) e [Pocket TTS](https://github.com/kyutai-labs/pocket-tts).
 
